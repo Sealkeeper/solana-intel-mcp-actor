@@ -1,0 +1,29 @@
+{
+  "name": "solana-onchain-risk-perp-mcp",
+  "version": "1.0.0",
+  "description": "Zero-bloat Pay-Per-Event Apify Actor & MCP Server for Solana SPL Mint Authority Audits, 7-Factor CoinGecko DEX Rug-Risk Scoring, Liquidity Gini Pool Scanning, and Hyperliquid Perp vs pm-AMM Binary Hedge Math.",
+  "type": "module",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "standby": "node src/main.mjs --standby",
+    "stdio": "node src/main.mjs --stdio",
+    "test": "node test/run_tests.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "solana",
+    "defi",
+    "rug-check",
+    "hyperliquid",
+    "pm-amm",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}

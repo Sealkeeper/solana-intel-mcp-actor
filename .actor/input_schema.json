@@ -1,0 +1,100 @@
+{
+  "title": "Solana Onchain Risk & Perp-Edge MCP Input",
+  "description": "Run a one-shot intelligence query in standard Actor batch mode (Standby HTTP/MCP mode accepts JSON-RPC 2.0 tool calls directly at /mcp).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tool": {
+      "title": "Intelligence Tool",
+      "type": "string",
+      "description": "Which Solana risk or perp-edge tool to execute in batch mode.",
+      "default": "scan_coingecko_longtail_pools",
+      "enum": [
+        "scan_solana_token_risk",
+        "audit_spl_mint_authorities",
+        "scan_coingecko_longtail_pools",
+        "analyze_perp_pmamm_hedge"
+      ],
+      "editor": "select"
+    },
+    "queryOrPoolAddress": {
+      "title": "Token Ticker or Solana Pool Address",
+      "type": "string",
+      "description": "Used by scan_solana_token_risk (e.g. 'JUP', 'SOL', or a Solana DEX pool address).",
+      "default": "SOL",
+      "editor": "textfield"
+    },
+    "mintAddress": {
+      "title": "SPL Token Mint Address",
+      "type": "string",
+      "description": "Used by audit_spl_mint_authorities (e.g. USDC EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v).",
+      "default": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "editor": "textfield"
+    },
+    "poolMode": {
+      "title": "Pool Discovery Mode",
+      "type": "string",
+      "description": "Used by scan_coingecko_longtail_pools ('trending', 'new', or 'both').",
+      "default": "trending",
+      "enum": ["trending", "new", "both"],
+      "editor": "select"
+    },
+    "minLiquidityUsd": {
+      "title": "Minimum Liquidity (USD)",
+      "type": "number",
+      "description": "Minimum USD pool reserve for scan_coingecko_longtail_pools.",
+      "default": 10000,
+      "minimum": 0
+    },
+    "maxRiskScore": {
+      "title": "Max Rug-Risk Score (0-100)",
+      "type": "number",
+      "description": "Filter out pools above this continuous 7-factor rug-risk threshold.",
+      "default": 75,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "asset": {
+      "title": "Perp Underlying Asset",
+      "type": "string",
+      "description": "Used by analyze_perp_pmamm_hedge (e.g. 'SOL', 'BTC', 'ETH', 'JUP').",
+      "default": "SOL",
+      "editor": "textfield"
+    },
+    "collateralUsd": {
+      "title": "Collateral (USD)",
+      "type": "number",
+      "description": "Collateral posted for perp vs binary prediction pool comparison.",
+      "default": 500,
+      "minimum": 1
+    },
+    "leverage": {
+      "title": "Perp Leverage (x)",
+      "type": "number",
+      "description": "Perpetual contract leverage multiplier.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "strikePrice": {
+      "title": "Binary Strike Price (USD)",
+      "type": "number",
+      "description": "Optional digital call barrier price; defaults to +5% above live Hyperliquid mark price.",
+      "minimum": 0
+    },
+    "intradayWickDropPct": {
+      "title": "Simulated Intraday Wick Drop (%)",
+      "type": "number",
+      "description": "Simulated adverse wick percentage for liquidation vs binary survival comparison.",
+      "default": 9.5,
+      "minimum": 0,
+      "maximum": 99
+    },
+    "allowFallback": {
+      "title": "Allow Deterministic Fallback on Upstream Outage",
+      "type": "boolean",
+      "description": "If true, falls back to tagged deterministic benchmark snapshots when public RPC/APIs time out; if false, returns structured upstream error.",
+      "default": false
+    }
+  }
+}

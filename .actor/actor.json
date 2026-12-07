@@ -1,0 +1,13 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "solana-onchain-risk-perp-mcp",
+  "title": "Solana Onchain Risk & Perp-Edge MCP Server",
+  "description": "Zero-bloat Pay-Per-Event MCP server & batch Actor for Solana SPL mint authority audits, 7-factor CoinGecko DEX rug-risk scoring, liquidity Gini pool scanning, and Hyperliquid perp liquidation vs pm-AMM binary hedge math.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "inputSchema": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "Sealkeeper"
+  ],
+  "name": "solana-onchain-risk-perp-mcp",
+  "version": "1.0.0",
+  "description": "Zero-bloat Solana Onchain Risk & Perp-Edge MCP Server: live SPL mint authority audits, 7-factor CoinGecko DEX rug-risk scoring, liquidity Gini scanning, and Hyperliquid perp vs pm-AMM binary hedge analysis.",
+  "type": "mcp_server",
+  "status": "active"
+}

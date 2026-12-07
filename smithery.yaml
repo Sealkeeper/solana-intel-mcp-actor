@@ -1,0 +1,26 @@
+# Smithery.ai configuration schema
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      solanaRpcUrl:
+        type: string
+        title: "Solana RPC URL"
+        default: "https://api.mainnet-beta.solana.com"
+        description: "Optional custom Solana Mainnet-Beta JSON-RPC endpoint."
+      coingeckoApiKey:
+        type: string
+        title: "CoinGecko Pro API Key"
+        description: "Optional CoinGecko Pro Analyst API key (defaults to zero-config public GeckoTerminal v2)."
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["src/main.mjs", "--stdio"],
+      env: {
+        ...(config.solanaRpcUrl ? { SOLANA_RPC_URL: config.solanaRpcUrl } : {}),
+        ...(config.coingeckoApiKey ? { COINGECKO_API_KEY: config.coingeckoApiKey } : {})
+      }
+    })
+  exampleConfig:
+    solanaRpcUrl: "https://api.mainnet-beta.solana.com"
